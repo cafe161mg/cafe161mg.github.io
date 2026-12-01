@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café 161 | Slow Food & Eventlocation</title>
+    <style>
+        :root {
+            --bg-color: #1a1512;
+            --card-bg: #261f1a;
+            --primary: #d97736;
+            --primary-hover: #b85c21;
+            --text: #f4eae1;
+            --text-muted: #c2b2a6;
+            --accent-green: #607345;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            background: linear-gradient(to bottom, #110d0b, var(--bg-color));
+        }
+
+        .logo-container img {
+            max-width: 280px;
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            border: 2px solid var(--primary);
+            background-color: #fff;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--accent-green);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            border-bottom: 4px solid var(--accent-green);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: var(--primary);
+        }
+
+        .menu-section {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 8px;
+            margin-bottom: 4rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed #40332a;
+            padding-bottom: 0.5rem;
+        }
+
+        .menu-item-name {
+            font-weight: bold;
+        }
+
+        .menu-item-price {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background-color: #110d0b;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #261f1a;
+        }
+
+        .highlight {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <!-- Bindet dein Logo ein (muss im selben Ordner liegen) -->
+            <img src="logo.png" alt="Café 161 Logo">
+        </div>
+        <p class="tagline">Slow Food • Antifa • Kulinarik</p>
+    </header>
+
+    <div class="container">
+        <section class="intro">
+            <h2>Gutes Essen. Klare Kante.</h2>
+            <p>Willkommen im <span class="highlight">Café 161</span>. Bei uns trifft bewusster, regionaler Slow-Food-Genuss auf kollektive Kultur. Wir stehen für handgemachte Speisen, nachhaltige Zutaten und einen Raum, in dem Solidarität gelebt wird.</p>
+        </section>
+
+        <main class="grid">
+            <div class="card">
+                <h3>Gastronomie</h3>
+                <p>Frische Pizza aus regionalem Mehl, hausgemachte Pasta und wechselnde vegane & vegetarische Tagesgerichte. Alles ohne Stress, alles frisch.</p>
+            </div>
+            <div class="card">
+                <h3>Eventlocation</h3>
+                <p>Ob Lesung, Soli-Konzert, Vortrag oder private Feier – unsere Räumlichkeiten bieten Platz für Kultur, Vernetzung und Austausch.</p>
+            </div>
+            <div class="card">
+                <h3>Catering</h3>
+                <p>Du planst ein Event oder ein Festival? Wir liefern nachhaltiges und hochqualitatives Streetfood oder Buffets direkt zu deiner Location.</p>
+            </div>
+        </main>
+
+        <section class="menu-section">
+            <h2>Auszug aus der Karte</h2>
+            <div class="menu-item">
+                <span class="menu-item-name">Pizza Margherita (Soli-Deal, Bio-Sauerteig)</span>
+                <span class="menu-item-price">8,50 €</span>
+            </div>
+            <div class="menu-item">
+                <span class="menu-item-name">Saisonale hausgemachte Pasta (Vegan)</span>
+                <span class="menu-item-price">11,00 €</span>
+            </div>
+            <div class="menu-item">
+                <span class="menu-item-name">Antifa-Espresso (Fair Trade & Kollektiv-Import)</span>
+                <span class="menu-item-price">2,20 €</span>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Café 161. Solidarisch organisiert.</p>
+    </footer>
+
+</body>
+</html>
