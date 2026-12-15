@@ -413,6 +413,30 @@
             cursor: not-allowed;
             pointer-events: none;
         }
+    @media (max-width: 480px) {
+        header {
+            padding: 1.5rem 1rem 1rem;
+        }
+
+        .logo-container {
+            width: 190px;
+            height: 190px;
+        }
+
+        .container {
+            padding-right: 1rem;
+            padding-left: 1rem;
+        }
+
+        .gallery {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            height: 220px;
+        }
+    }
 </style>
 </head>
 <body>
@@ -538,6 +562,7 @@
     </script>
 </body>
 </html>
+
 
 
 
