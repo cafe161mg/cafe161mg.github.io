@@ -570,8 +570,39 @@
         })();
     </script>
 <script async src="https://www.instagram.com/embed.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const reels = {
+    "pizza.png": "https://www.instagram.com/reel/DfopEEpqdh-/",
+    "slowfood.png": "https://www.instagram.com/p/DfwoPFmKwZD/",
+    "wein.png": "https://www.instagram.com/p/Dg0YPtTI90k/"
+  };
+
+  document.querySelectorAll("img").forEach(function (image) {
+    const fileName = new URL(image.src, window.location.href)
+      .pathname.split("/")
+      .pop()
+      .toLowerCase();
+
+    const reelUrl = reels[fileName];
+    if (!reelUrl) return;
+
+    image.style.cursor = "pointer";
+    image.title = "click to open the instagram reel";
+    image.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      if (window.confirm("open this instagram reel?")) {
+        window.open(reelUrl, "_blank", "noopener,noreferrer");
+      }
+    });
+  });
+});
+</script>
 </body>
 </html>
+
 
 
 
