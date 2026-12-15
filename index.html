@@ -600,8 +600,45 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 </script>
+<script>
+document.addEventListener("click", function (event) {
+  const reels = {
+    "pizza.png": "https://www.instagram.com/reel/DfopEEpqdh-/",
+    "slowfood.png": "https://www.instagram.com/p/DfwoPFmKwZD/",
+    "wein.png": "https://www.instagram.com/p/Dg0YPtTI90k/"
+  };
+
+  let element = event.target;
+
+  while (element && element !== document.body) {
+    const image = element.matches && element.matches("img")
+      ? element
+      : element.querySelector && element.querySelector("img");
+
+    if (image) {
+      const fileName = new URL(image.src, window.location.href)
+        .pathname.split("/")
+        .pop()
+        .toLowerCase();
+
+      if (reels[fileName]) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (window.confirm("open this instagram reel?")) {
+          window.open(reels[fileName], "_blank", "noopener,noreferrer");
+        }
+        return;
+      }
+    }
+
+    element = element.parentElement;
+  }
+}, true);
+</script>
 </body>
 </html>
+
 
 
 
