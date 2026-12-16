@@ -437,7 +437,96 @@
             height: 220px;
         }
     }
+        .contact-panel #open-tally-form {
+            display: block;
+            width: 100%;
+            margin-top: 0.4rem;
+            padding: 0.55rem 0.7rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.35rem;
+            background: rgba(0, 0, 0, 0.22);
+            color: #c8b9a8;
+            text-align: left;
+            font: inherit;
+            font-size: 0.9em;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .contact-panel #open-tally-form:hover {
+            background: rgba(0, 0, 0, 0.38);
+            color: #ead8bd;
+        }
+        .contact-panel #open-tally-form {
+            display: block;
+            width: 100%;
+            margin-top: 0.4rem;
+            padding: 0.8rem 0 0.55rem;
+            border: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 0;
+            background: transparent;
+            color: inherit;
+            text-align: center;
+            font: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .contact-panel #open-tally-form:hover {
+            background: transparent;
+            color: #ead8bd;
+        }
+        .contact-panel a {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.75rem 0.7rem;
+            border: 0;
+            border-bottom: 1px solid #76563c;
+            border-radius: 0;
+            background: transparent;
+            text-align: center;
+        }
+        .contact-panel a:last-child {
+            border-bottom: 0;
+        }
+        .contact-panel #open-tally-form {
+            margin: 0;
+            padding: 0.75rem 0.7rem;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            text-align: center;
+            text-decoration: none;
+        }
+        .contact-panel #open-tally-form:hover {
+            background: transparent;
+            color: #ead8bd;
+        }
+        .contact-panel a,
+        .contact-panel a::before,
+        .contact-panel a::after {
+            border: 0 !important;
+            box-shadow: none !important;
+            background-image: none !important;
+        }
+        .contact-panel a {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            margin: 0 !important;
+            padding: 0.75rem 0.7rem !important;
+            border-bottom: 1px solid #76563c !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            text-align: center;
+        }
+        .contact-panel a:last-child {
+            border-bottom: 0 !important;
+        }
 </style>
+<script src="https://tally.so/widgets/embed.js"></script>
 </head>
 <body>
 
@@ -447,12 +536,14 @@
         </div>
         <p class="tagline">catering &#10031; popup &#10031; slow food</p>
         <details class="contact-menu">
-            <summary>get in contact</summary>
+            <summary>get in touch</summary>
             <div class="contact-panel">
                 
                 <a href="https://wa.me/491775692645" target="_blank" rel="noopener noreferrer">whatsapp</a>
                 <a href="https://www.instagram.com/_cafe.161_/" target="_blank" rel="noopener noreferrer">instagram</a>
+                
                 <a href="mailto:cafe.161.mg@gmail.com">email</a>
+                <a href="#" id="open-tally-form">business enquiry</a>
             </div>
         </details>
     </header>
@@ -571,73 +662,59 @@
     </script>
 <script async src="https://www.instagram.com/embed.js"></script>
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("click", function (event) {
+  const item = event.target instanceof Element
+    ? event.target.closest(".gallery-item")
+    : null;
+  if (!item || event.target.closest("a, button")) return;
+
+  const image = item.querySelector("img");
+  if (!image) return;
+
+  const fileName = new URL(image.src, window.location.href)
+    .pathname.split("/")
+    .pop()
+    .toLowerCase();
+
   const reels = {
     "pizza.png": "https://www.instagram.com/reel/DfopEEpqdh-/",
     "slowfood.png": "https://www.instagram.com/p/DfwoPFmKwZD/",
     "wein.png": "https://www.instagram.com/p/Dg0YPtTI90k/"
   };
 
-  document.querySelectorAll("img").forEach(function (image) {
-    const fileName = new URL(image.src, window.location.href)
-      .pathname.split("/")
-      .pop()
-      .toLowerCase();
+  const reelUrl = reels[fileName];
+  if (reelUrl && window.confirm("open this instagram reel?")) {
+    window.open(reelUrl, "_blank", "noopener,noreferrer");
+  }
+});
+</script>
 
-    const reelUrl = reels[fileName];
-    if (!reelUrl) return;
-
-    image.style.cursor = "pointer";
-    image.title = "click to open the instagram reel";
-    image.addEventListener("click", function (event) {
-      event.preventDefault();
-      event.stopPropagation();
-
-      if (window.confirm("open this instagram reel?")) {
-        window.open(reelUrl, "_blank", "noopener,noreferrer");
-      }
-    });
+<script>
+document.querySelector("#open-tally-form").addEventListener("click", function (event) {
+  event.preventDefault();
+  Tally.openPopup("dbANKD", {
+    layout: "modal",
+    width: 700,
+    overlay: true
   });
 });
 </script>
 <script>
 document.addEventListener("click", function (event) {
-  const reels = {
-    "pizza.png": "https://www.instagram.com/reel/DfopEEpqdh-/",
-    "slowfood.png": "https://www.instagram.com/p/DfwoPFmKwZD/",
-    "wein.png": "https://www.instagram.com/p/Dg0YPtTI90k/"
-  };
-
-  let element = event.target;
-
-  while (element && element !== document.body) {
-    const image = element.matches && element.matches("img")
-      ? element
-      : element.querySelector && element.querySelector("img");
-
-    if (image) {
-      const fileName = new URL(image.src, window.location.href)
-        .pathname.split("/")
-        .pop()
-        .toLowerCase();
-
-      if (reels[fileName]) {
-        event.preventDefault();
-        event.stopPropagation();
-
-        if (window.confirm("open this instagram reel?")) {
-          window.open(reels[fileName], "_blank", "noopener,noreferrer");
-        }
-        return;
-      }
-    }
-
-    element = element.parentElement;
-  }
-}, true);
+  document.querySelectorAll(".contact-menu[open]").forEach(function (menu) {
+    if (!menu.contains(event.target)) menu.removeAttribute("open");
+  });
+});
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
 
 
 
